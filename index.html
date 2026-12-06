@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>최현정 HyunJung Choi · Data Scientist</title>
+<meta name="description" content="HyunJung Choi · Data Scientist for Finance & AX · M.S. Information Systems, Yonsei University">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#F7F6F2;--ink:#16181D;--sub:#6B6E76;--line:#E3E1DA;--card:#fff;--accent:#1F4E5F;--soft:#E4EEF0;--warm:#F1EFE8}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;word-break:keep-all}
+html[data-lang=ko] .en,html[data-lang=en] .ko{display:none!important}
+a{color:inherit}
+.wrap{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1300px;margin:0 auto;padding:0 48px}
+aside{position:sticky;top:0;height:100vh;padding:48px 0;display:flex;flex-direction:column;justify-content:space-between}
+.logo b{display:block;font-size:18px;font-weight:800}.logo span{display:block;font-size:12.5px;color:var(--sub);margin-top:4px}
+nav a{display:flex;gap:12px;align-items:baseline;color:var(--sub);text-decoration:none;font-size:14px;padding:6px 0;transition:color .2s}
+nav a b{font-weight:500;font-size:11px;color:#A3A59F;width:18px}nav a.on{color:var(--ink);font-weight:700}nav a.on b{color:var(--accent)}
+.side-foot{font-size:12px;color:var(--sub);line-height:1.7}
+.lang{position:fixed;top:22px;right:28px;z-index:10;display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 4px 16px -8px rgba(0,0,0,.15)}
+.lang button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;color:var(--sub);cursor:pointer}
+html[data-lang=ko] .lang [data-l=ko],html[data-lang=en] .lang [data-l=en]{background:var(--ink);color:#fff}
+main{padding:48px 0 100px 48px;border-left:1px solid var(--line)}
+section{padding-top:104px;scroll-margin-top:16px}
+.sh{margin-bottom:36px}.sh small{display:block;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.1em;margin-bottom:12px}
+.sh h2{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.2}.sh p{font-size:15px;color:var(--sub);margin-top:10px;line-height:1.6}
+.ph{background:repeating-linear-gradient(135deg,#ECEAE3 0 10px,#E5E3DB 10px 20px);display:flex;align-items:center;justify-content:center;color:#8C8E87;font-size:12px;font-weight:500;text-align:center;padding:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags i{font-style:normal;font-size:12px;padding:4px 9px;border-radius:8px;background:var(--soft);color:var(--accent)}
+.tags.gray i{background:var(--warm);color:#4A4D55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px}
+/* hero */
+.hero{min-height:calc(100vh - 96px);display:flex;flex-direction:column;justify-content:center;padding:40px 0 56px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.1em}
+.hero h1{font-size:76px;line-height:1.04;font-weight:800;letter-spacing:-.04em;margin:20px 0 26px}.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .tag{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:#2B2E35;max-width:720px}
+.facts{list-style:none;margin-top:26px;font-size:15px;color:#4A4D55;line-height:2}.facts b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}.btn{font-size:14px;font-weight:600;padding:12px 18px;border-radius:12px;text-decoration:none;border:1px solid var(--line);background:var(--card)}.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line)}
+.stat{padding:26px 0 0}.stat+.stat{padding-left:26px;border-left:1px solid var(--line)}.stat b{display:block;font-size:36px;font-weight:800;letter-spacing:-.03em}.stat span{font-size:13px;color:var(--sub)}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start}
+.about .bio p{font-size:17px;line-height:1.85;color:#33363D;margin-bottom:16px}
+.portrait{aspect-ratio:4/5;border-radius:24px;overflow:hidden}.portrait img{width:100%;height:100%;object-fit:cover}
+.cap{font-size:12px;color:var(--sub);margin-top:10px}
+.label{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.08em;margin:36px 0 14px}
+.steps{display:grid;gap:12px}
+.step{padding:22px 26px}.step summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:90px 1fr 20px;gap:14px;align-items:center}.step summary::-webkit-details-marker{display:none}
+.step .n{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em}.step h4{font-size:18px;font-weight:700}.step .s{display:block;font-size:13.5px;color:var(--sub);font-weight:500;margin-top:3px}
+.step summary:after{content:"+";font-size:20px;color:var(--sub)}.step[open] summary:after{content:"−"}
+.step p{font-size:14.5px;line-height:1.75;color:#4A4D55;margin:14px 0 0 104px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px;font-size:13px;color:var(--sub)}.lg{display:inline-flex;align-items:center;gap:6px}.lg i{width:9px;height:9px;border-radius:50%}
+.tl{position:relative;border-top:1px solid var(--line)}
+.ty{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.yy{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--ink);position:sticky;top:20px;align-self:start}
+.ty ul{list-style:none;position:relative}.ty ul:before{content:"";position:absolute;left:111px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.ty li{display:grid;grid-template-columns:100px 22px minmax(0,1fr) 90px;align-items:baseline;gap:0 8px;padding:7px 0}
+.tm{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;justify-self:center;position:relative;top:-1px;box-shadow:0 0 0 4px var(--bg)}
+.tx{font-size:15px;font-weight:600;line-height:1.5}.ct{font-size:12px;font-weight:700;text-align:right}
+.gantt-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 28px 16px}
+.gantt{position:relative;min-width:900px;height:350px}
+.g-axis{position:absolute;left:0;right:140px;bottom:22px;border-top:1px solid #9EA1A8}
+.g-yr{position:absolute;bottom:0;font-size:12px;color:var(--sub);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.g-tick{position:absolute;bottom:22px;width:1px;height:6px;background:#9EA1A8}
+.g-bar{position:absolute;height:22px;border-radius:5px;display:flex;align-items:center;padding:0 8px;font-size:11.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
+.g-line{position:absolute;width:1px;opacity:.45}
+.g-flag{position:absolute;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--ink);transform:translateY(-50%)}
+.g-flag i{font-style:normal;font-size:11px;font-weight:700;color:#fff;border-radius:4px 4px 4px 0;padding:2px 5px;line-height:1.3}
+.g-flag small{font-weight:500;color:var(--sub);font-size:11.5px}
+.glegend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;color:var(--sub)}.glegend span{display:inline-flex;align-items:center;gap:6px}.glegend b{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* education */
+.edu{display:grid;gap:16px}.edu .card{padding:28px 30px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px}
+.edu .when{font-size:13px;color:var(--sub);line-height:1.6}.edu .when b{display:block;font-size:15px;color:var(--ink)}
+.edu h4{font-size:20px;font-weight:700;letter-spacing:-.02em}.edu .deg{font-size:14px;color:var(--accent);font-weight:600;margin-top:4px}
+.edu ul{list-style:none;margin-top:14px;font-size:14px;line-height:1.7;color:#4A4D55}.edu li b{color:var(--ink);font-weight:600}
+.course.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.course{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.course .card{padding:24px 26px;display:block}
+.course h5{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.08em;margin-bottom:12px}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.skills .card{padding:26px 28px}
+.skills h5{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.08em;margin-bottom:14px}.skills .tags i{font-size:13px;padding:6px 11px}
+/* research & projects */
+.items{display:grid;gap:20px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);overflow:hidden;transition:transform .25s,box-shadow .25s;scroll-margin-top:24px}
+.item:hover{transform:translateY(-3px);box-shadow:0 16px 40px -20px rgba(20,30,40,.28)}
+.item .media{background:#EFEDE7;min-height:280px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-right:1px solid var(--line)}
+.item .media img{width:100%;height:100%;object-fit:cover;object-position:top left}.item .media.contain img{object-fit:contain;padding:18px;background:#fff}
+.item .body{padding:28px 30px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.kicker{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em}.year{font-size:13px;font-weight:600;color:var(--sub)}
+.item h4{font-size:23px;font-weight:800;letter-spacing:-.025em;line-height:1.35}
+.item p.d{font-size:14.5px;line-height:1.7;color:#4A4D55;margin-top:10px}
+.award{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:var(--accent);margin-top:12px}.award:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.dm{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px 12px;margin-top:18px;align-items:center}
+.dm dt{font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.08em}
+.kpi{display:flex;gap:22px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}.kpi div{font-size:12px;color:var(--sub)}.kpi b{display:block;font-size:21px;color:var(--ink);font-weight:800}
+details.more{margin-top:auto;padding-top:16px}details.more summary{font-size:13px;font-weight:600;color:var(--accent);cursor:pointer;list-style:none;padding-top:14px;border-top:1px solid var(--line)}details.more summary::-webkit-details-marker{display:none}
+details.more summary:after{content:" +"}details.more[open] summary:after{content:" −"}
+details.more dl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 14px;margin-top:12px;font-size:13.5px;line-height:1.6}details.more dt{color:var(--sub);font-weight:600}details.more dd{color:#3E4149}
+.links{display:flex;gap:14px;margin-top:14px;font-size:13px;font-weight:600}.links a{text-decoration:none;border-bottom:1px solid var(--line)}
+.sub3{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.08em;margin:52px 0 16px}
+.pd{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.pd dl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:9px 14px;font-size:13.5px;line-height:1.65}.pd dt{color:var(--sub);font-weight:600}.pd dd{color:#3E4149}
+.mini p.ds{font-size:13px;line-height:1.6;color:#4A4D55;margin:0 0 12px}.mini p.rl{font-size:12px;line-height:1.5;color:var(--sub);margin-top:10px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mini .card{overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:24px}.mini .m{aspect-ratio:16/10;background:#EFEDE7;overflow:hidden}.mini .m img{width:100%;height:100%;object-fit:cover;object-position:top}.mini .m.contain img{object-fit:contain;background:#fff;padding:10px}
+.mini .b{padding:18px 20px 20px}.mini h5{font-size:16px;font-weight:700;line-height:1.4;margin:6px 0 10px}.mini .year{font-size:12px}
+/* activities */
+.rows .row{display:grid;grid-template-columns:130px minmax(0,1fr) 200px;gap:28px;padding:24px 0;border-top:1px solid var(--line)}.rows .row:last-child{border-bottom:1px solid var(--line)}
+.yr{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.5}
+.row h4{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.42}.row p{font-size:14px;color:#4A4D55;line-height:1.65;margin-top:6px}
+.org{font-size:13px;color:var(--sub);text-align:right;line-height:1.55}.org b{display:block;color:var(--ink);font-size:14px}
+.vol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-bottom:8px}
+.ausg{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin:18px 0 8px}.ausg div{border-radius:12px;overflow:hidden;aspect-ratio:3/4}.ausg img{width:100%;height:100%;object-fit:cover}
+@media(max-width:1000px){.ausg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:130px;overflow-x:auto}}
+.pics{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.pics img{height:130px;width:auto;max-width:100%;border-radius:10px;object-fit:cover}.pics.sm img{height:64px}
+.vol .photo{border-radius:24px;overflow:hidden;aspect-ratio:4/3}.vol .photo img{width:100%;height:100%;object-fit:cover}
+.vol .list{display:grid;gap:16px;align-content:start}.vol .card{padding:24px 26px}.vol h4{font-size:17px;font-weight:700;margin:6px 0 8px}.vol p{font-size:14px;line-height:1.65;color:#4A4D55}
+.meta{font-size:12px;color:var(--sub);font-weight:600}
+/* awards */
+.aw{display:grid;grid-template-columns:110px minmax(0,1fr) 150px;gap:24px;padding:22px 0;border-top:1px solid var(--line);align-items:start}.aws .aw:last-child{border-bottom:1px solid var(--line)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--accent);color:#fff;white-space:nowrap}.badge.l{background:var(--soft);color:var(--accent)}
+.aw h4{font-size:17px;font-weight:700;line-height:1.4}.aw .by{font-size:13px;color:var(--sub);margin-top:3px}.aw p{font-size:14px;color:#4A4D55;line-height:1.6;margin-top:6px}
+.aw a.rel{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);margin-top:8px;text-decoration:none}
+.aw .dt{font-size:13px;color:var(--sub);text-align:right;font-weight:600}
+.awhead{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px;align-items:end;margin-bottom:28px}.awhead .sh{margin:0}.awphoto{aspect-ratio:4/5;border-radius:20px;overflow:hidden}.awphoto img{width:100%;height:100%;object-fit:cover}
+/* conference */
+.conf{padding:30px 34px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px}
+.conf .kicker{color:var(--sub)}.conf h4{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.38;margin:10px 0}.conf p{font-size:14.5px;color:#4A4D55;line-height:1.7}
+.conf .where{border-left:1px solid var(--line);padding-left:28px}.conf .where b{display:block;font-size:17px}.conf .where span{display:block;font-size:14px;color:var(--sub);margin:6px 0 14px}
+.conf.photo{grid-template-columns:150px minmax(0,1fr) 220px}.cphoto{border-radius:14px;overflow:hidden;aspect-ratio:3/4}.cphoto img{width:100%;height:100%;object-fit:cover}
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.certs .card{padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:12px}.certs b{font-size:16px}.certs .card>div>span{display:block;font-size:13px;color:var(--sub);margin-top:4px}.certs .card>span{font-size:13px;color:var(--sub)}
+.contact{margin-top:72px;background:var(--ink);color:#fff;border-radius:28px;padding:52px;display:flex;justify-content:space-between;align-items:end;gap:24px}
+.contact h2{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.25}.contact p{color:#B9BCC4;margin-top:12px;font-size:15px}
+.contact .cl{display:flex;flex-direction:column;gap:10px;text-align:right;font-size:15px}.contact a{text-decoration:none;border-bottom:1px solid #555}
+footer{margin-top:28px;font-size:12px;color:var(--sub)}
+@media (max-width:1000px){
+ .wrap{display:block;padding:0 20px}aside{display:none}main{border:0;padding:64px 0 72px}
+ .hero{min-height:auto}.hero h1{font-size:50px}.hero .tag{font-size:20px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat+.stat{padding-left:14px}.stat{padding-bottom:20px}
+ .about,.item,.vol,.course,.skills,.mini,.certs,.conf{grid-template-columns:minmax(0,1fr)}
+ .item .media{min-height:200px;border-right:0;border-bottom:1px solid var(--line)}
+ .edu .card{grid-template-columns:minmax(0,1fr);gap:10px}.step p{margin-left:0}.step summary{grid-template-columns:70px 1fr 20px}
+ .rows .row,.aw{grid-template-columns:minmax(0,1fr);gap:8px}.org,.aw .dt{text-align:left}
+ .conf .where{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}
+.ty{grid-template-columns:minmax(0,1fr);gap:8px}.yy{position:static;font-size:24px}.ty li{grid-template-columns:22px minmax(0,1fr)}.tm{grid-column:2;order:-1}.ty li .dot{grid-row:1/3;grid-column:1;align-self:center}.ty li .tx{grid-column:2}.ct{display:none}.ty ul:before{left:10px}
+ .awhead{grid-template-columns:minmax(0,1fr)}.awphoto{max-width:220px}
+ .conf.photo{grid-template-columns:minmax(0,1fr)}.cphoto{max-width:200px}
+ .contact{flex-direction:column;align-items:start;padding:34px}.contact .cl{text-align:left}.lang{top:14px;right:14px}
+}
+
+/* image fit fixes */
+.item .media{min-height:0;align-items:flex-start;padding:22px;background:#F3F1EC}
+.item .media img,.item .media.contain img{width:100%;height:auto;max-height:440px;object-fit:contain;border-radius:12px;background:#fff;padding:0;box-shadow:0 1px 0 var(--line);position:sticky;top:24px}
+.portrait{max-width:300px;margin-left:auto}.portrait img{object-position:center 18%}
+@media (max-width:1000px){.item .media{border-right:0;border-bottom:1px solid var(--line);padding:16px}.item .media img{max-height:320px;position:static}.portrait{max-width:220px;margin:0}}
+
+/* stacked project/research cards */
+.item{grid-template-columns:minmax(0,1fr)}
+.item .media{border-right:0;border-bottom:1px solid var(--line);padding:28px;justify-content:center}
+.item .media img,.item .media.contain img{position:static;width:auto;max-width:100%;max-height:520px;margin:0 auto}
+@media (max-width:1000px){.item .media{padding:16px}.item .media img{max-height:340px}}
+</style></head><body>
+<div class="lang"><button data-l="ko">KO</button><button data-l="en">EN</button></div>
+<div class="wrap">
+<aside>
+ <div class="logo"><b class="ko">최현정</b><b class="en">HyunJung Choi</b><span>Data Scientist · Finance AX</span></div>
+ <nav>
+  <a href="#home"><b>00</b>Home</a><a href="#about"><b>01</b>About</a><a href="#timeline"><b>02</b>Timeline</a><a href="#education"><b>03</b>Education</a><a href="#skills"><b>04</b>Skills</a>
+  <a href="#research"><b>05</b>Research</a><a href="#projects"><b>06</b>Projects</a><a href="#activities"><b>07</b>Activities</a><a href="#awards"><b>08</b>Awards</a>
+  <a href="#conferences"><b>09</b>Conferences</a><a href="#certs"><b>10</b>Certs</a>
+ </nav>
+ <div class="side-foot"><a href="mailto:hyunjung083l@naver.com">hyunjung083l@naver.com</a><br><a href="https://github.com/choi-ce3l">github.com/choi-ce3l</a></div>
+</aside>
+<main>
+
+<section id="home" style="padding-top:0"><div class="hero">
+ <div class="eyebrow">DATA SCIENTIST · FINANCE &amp; AX</div>
+ <h1 class="ko">최현정<em>.</em></h1><h1 class="en">HyunJung<br>Choi<em>.</em></h1>
+ <p class="tag ko">데이터로 문제를 정의하고, 현장에서 이해할 수 있는 판단 근거로 바꿉니다.</p>
+ <p class="tag en">From real-world data to decisions people can understand and trust.</p>
+ <ul class="facts">
+  <li class="ko">🎓 <b>연세대학교 정보대학원</b> 정보시스템학 석사 (2027.02 예정)</li><li class="en">🎓 <b>M.S. Information Systems</b> @ Yonsei Graduate School of Information</li>
+  <li class="ko">🎓 <b>가톨릭대학교</b> 경영학 · 미디어기술콘텐츠학 학사</li><li class="en">🎓 <b>B.B.A. Business · Media Technology</b> @ The Catholic University of Korea</li>
+  <li class="ko">📍 서울</li><li class="en">📍 Seoul, South Korea</li>
+ </ul>
+ <div class="cta"><a class="btn dark" href="#projects"><span class="ko">프로젝트 보기</span><span class="en">View my work</span></a><a class="btn" href="mailto:hyunjung083l@naver.com"><span class="ko">연락하기</span><span class="en">Contact me</span></a><a class="btn" href="https://github.com/choi-ce3l">GitHub</a></div>
+ <div class="stats">
+  <div class="stat"><b>7</b><span class="ko">공모전·경진대회 수상</span><span class="en">Competition awards</span></div>
+  <div class="stat"><b>4</b><span class="ko">논문 게재·학회 발표</span><span class="en">Papers &amp; conference talks</span></div>
+  <div class="stat"><b>2</b><span class="ko">생성형 AI 강의·수업조교</span><span class="en">Generative AI teaching roles</span></div>
+ </div>
+</div></section>
+
+<section id="about">
+ <div class="sh"><small>01 — ABOUT ME</small><h2 class="ko">안녕하세요, 최현정입니다</h2><h2 class="en">Hi, I'm HyunJung</h2></div>
+ <div class="about">
+  <div class="bio">
+   <p class="ko">데이터를 활용한 의사결정 최적화에 관심이 많습니다. 모델을 적용하는 것보다 문제의 구조를 먼저 이해하고, 분석 결과가 어떤 의사결정으로 이어질 수 있는지를 고민합니다.</p>
+   <p class="ko">금융 데이터와 LLM을 중심으로 신용평가, 금융상품 추천, 공시 질의응답 Agent 등을 만들어 왔고, 결과를 현장 담당자가 이해하고 검증할 수 있도록 <b>설명 가능한 형태</b>로 전달하는 데 집중합니다.</p>
+   <p class="en">I'm interested in optimizing decisions with data. Before applying a model, I try to understand the structure of the problem and how the analysis will turn into a decision.</p>
+   <p class="en">I've built credit scoring, financial product recommendation and disclosure QA agents with financial data and LLMs, and I focus on delivering results in an <b>explainable form</b> that practitioners can verify.</p>
+   <div class="label">RESEARCH INTERESTS</div>
+   <div class="tags"><i>Financial AI</i><i>Explainable AI</i><i>Graph Neural Networks</i><i>LLM · RAG · AI Agent</i><i>Text Mining</i><i>Human–AI Decision Making</i></div>
+  </div>
+  <div><div class="portrait"><img src="images/profile.png" alt="최현정 HyunJung Choi"></div></div>
+ </div>
+ <div class="label">HOW I WORK</div>
+ <div class="steps">
+  <details class="card step" open><summary><span class="n">STEP 01</span><h4>Research-based Problem Solving<span class="s ko">문제의 구조부터 정의합니다</span><span class="s en">Define the structure of the problem first</span></h4></summary>
+   <p class="ko">문제 정의부터 데이터 수집·전처리, 모델링, 실험 설계, 결과 해석까지 연구의 전 과정을 수행해 왔습니다. 분석 결과가 어떤 의사결정으로 이어질지를 먼저 그립니다.</p><p class="en">I've run the full research cycle, from problem definition and data collection to modeling, experiment design and interpretation, starting from the decision the analysis should support.</p></details>
+  <details class="card step"><summary><span class="n">STEP 02</span><h4>Data &amp; LLM Modeling<span class="s ko">데이터와 LLM으로 해법을 만듭니다</span><span class="s en">Build solutions with data and LLMs</span></h4></summary>
+   <p class="ko">NLP·LLM 프로젝트에서 텍스트 분석, 임베딩, 모델 평가까지 다뤘고, 최근에는 RAG, LLM 기반 추론, 도메인 지식 결합처럼 실제 문제에 쓰이는 기술에 집중하고 있습니다.</p><p class="en">From text analysis and embeddings to model evaluation, and lately RAG, LLM reasoning and domain-knowledge integration for real problems.</p></details>
+  <details class="card step"><summary><span class="n">STEP 03</span><h4>Experimentation &amp; Communication<span class="s ko">검증하고, 이해할 수 있게 전달합니다</span><span class="s en">Validate, then communicate clearly</span></h4></summary>
+   <p class="ko">실험 결과를 비교·분석해 성능뿐 아니라 의미와 한계까지 해석하고, 발표와 문서로 기술적 결과를 이해 가능한 인사이트로 전달합니다.</p><p class="en">I compare experiments, interpret meaning and limits beyond performance, and turn technical results into understandable insights through presentations and documents.</p></details>
+ </div>
+</section>
+
+<section id="timeline">
+ <div class="sh"><small>02 — TIMELINE</small><h2 class="ko">지금까지의 여정</h2><h2 class="en">My Journey</h2><p class="ko">학부 입학부터 석사 졸업까지, 한눈에 보는 타임라인이에요.</p><p class="en">From undergrad to my master's, at a glance.</p></div>
+ <div class="gantt-wrap"><div id="gantt" class="gantt"></div></div>
+ <div class="glegend" id="glegend"></div>
+</section>
+
+<section id="education">
+ <div class="sh"><small>03 — EDUCATION</small><h2 class="ko">경영에서 데이터로, 그리고 정보시스템으로</h2><h2 class="en">From business to data and information systems</h2></div>
+ <div class="edu">
+  <div class="card"><div class="when"><b class="ko">연세대학교 정보대학원</b><b class="en">Yonsei University, GSI</b><span class="ko">서울 · 2025.03 – 2027.02 (예정)</span><span class="en">Seoul · Mar 2025 – Feb 2027</span></div>
+   <div><h4 class="ko">정보시스템학 석사</h4><h4 class="en">M.S. Information Systems</h4><div class="deg ko">비즈니스 AI·빅데이터 분석 전공 · 디지털서비스연구실</div><div class="deg en">Business AI &amp; Big Data Analytics track · Digital Service Lab</div>
+   <ul class="ko"><li><b>학위논문</b> 설명가능한 자금세탁 탐지 프레임워크 개발</li><li><b>조교</b> 생성형 AI를 활용한 데이터 과학 실무</li></ul>
+   <ul class="en"><li><b>Thesis</b> An explainable anti-money-laundering detection framework</li><li><b>TA</b> Data Science Practice with Generative AI</li></ul></div></div>
+  <div class="card"><div class="when"><b class="ko">가톨릭대학교</b><b class="en">The Catholic University of Korea</b><span class="ko">2018.03 – 2025.02</span><span class="en">Mar 2018 – Feb 2025</span></div>
+   <div><h4 class="ko">경영학 학사 · 미디어기술콘텐츠학 복수전공</h4><h4 class="en">B.B.A. Business · Double major in Media Technology</h4>
+   <ul class="ko"><li><b>학부연구생</b> 경영학과 연구실 (2022.08 – 2023.10), KCI 논문 1저자 게재</li><li><b>조교</b> 데이터베이스 수업 (2022.09 – 2022.12)</li></ul>
+   <ul class="en"><li><b>Undergraduate RA</b> Business School lab (Aug 2022 – Oct 2023), first-author KCI paper</li><li><b>TA</b> Database Systems (Sep – Dec 2022)</li></ul></div></div>
+ </div>
+ <div class="course c2">
+  <div class="card"><h5 class="ko">석사 주요 수강과목</h5><h5 class="en">M.S. KEY COURSES</h5><div class="tags "><i class="ko">LLM과 AI Agent 개발 및 활용</i><i class="en">LLM &amp; AI Agent Development</i><i class="ko">머신러닝·딥러닝 프로그래밍</i><i class="en">ML &amp; DL Programming</i><i class="ko">웹 및 텍스트 애널리틱스</i><i class="en">Web &amp; Text Analytics</i><i class="ko">계량모델링</i><i class="en">Econometric Modeling</i></div></div>
+  <div class="card"><h5 class="ko">학사 주요 수강과목</h5><h5 class="en">B.B.A. KEY COURSES</h5><div class="tags gray"><i class="ko">재무관리</i><i class="en">Financial Management</i><i class="ko">경영통계</i><i class="en">Business Statistics</i><i class="ko">기계학습응용</i><i class="en">Applied Machine Learning</i><i class="ko">비즈니스를 위한 딥러닝 활용</i><i class="en">Deep Learning for Business</i></div></div>
+ </div>
+ <p style="font-size:13px;color:var(--sub);margin-top:16px" class="ko">+ 실무 프로젝트 기반 LLM 서비스 개발자 양성과정 수료 · 서울경제진흥원 (2024)</p><p style="font-size:13px;color:var(--sub);margin-top:16px" class="en">+ LLM Service Developer Program · Seoul Business Agency (2024)</p>
+</section>
+
+<section id="skills">
+ <div class="sh"><small>04 — TOOLS &amp; METHODS</small><h2 class="ko">이런 도구로 일합니다</h2><h2 class="en">What I work with</h2><p class="ko">데이터 수집과 분석부터 모델링, 시각화, 서비스 배포까지 전 과정을 다룹니다.</p><p class="en">End to end, from data collection and analysis to modeling, visualization and deployment.</p></div>
+ <div class="skills">
+  <div class="card"><h5>PROGRAMMING &amp; DATA</h5><div class="tags"><i>Python</i><i>SQL</i><i>pandas</i><i>Git</i></div></div>
+  <div class="card"><h5>MACHINE LEARNING</h5><div class="tags"><i>scikit-learn</i><i>XGBoost</i><i>GNN</i><i>XAI</i></div></div>
+  <div class="card"><h5>LLM &amp; NLP</h5><div class="tags"><i>RAG</i><i>LangChain</i><i>AI Agent</i><i>BERT</i><i>Topic Modeling</i></div></div>
+  <div class="card"><h5>APPS &amp; TOOLS</h5><div class="tags"><i>Streamlit</i><i>Matplotlib</i><i>Claude Code</i></div></div>
+ </div>
+</section>
+
+<section id="research">
+ <div class="sh"><small>05 — RESEARCH</small><h2 class="ko">연구</h2><h2 class="en">Research</h2><p class="ko">학부연구생부터 석사까지, 데이터로 기술과 사람의 관계를 묻는 연구를 해 왔습니다.</p><p class="en">From undergraduate RA to M.S. research on technology, people and data.</p></div>
+ <div class="items">
+  <article class="card item" id="r-gap"><div class="media contain"><img src="images/apjis-figure.png" alt=""></div><div class="body">
+   <div class="top"><span class="kicker">RESEARCH 01</span><span class="year">2025 – 2026</span></div>
+   <h4 class="ko">생성형 AI 시대, 산업과 IS 연구의 간극</h4><h4 class="en">The AI Gap between IS Research and Industry</h4>
+   <p class="d ko">산업 뉴스 9,665건과 IS 논문 초록 4,800건을 토픽모델링과 문장 임베딩으로 비교해, 산업–학계 간 차이를 "구조적 시간 비동기성"으로 개념화하고 연구 아젠다를 제안했습니다.</p>
+   <p class="d en">Compared 9,665 industry news articles and 4,800 IS abstracts with topic modeling and sentence embeddings, framing the gap as "structural temporal asynchrony" and proposing a research agenda.</p>
+   <dl class="dm"><dt>DOMAIN</dt><dd class="tags gray"><i>Generative AI</i><i>IS Research</i></dd><dt>METHOD</dt><dd class="tags"><i>LDA</i><i>Sentence-BERT</i><i>LLM-assisted Labeling</i></dd></dl>
+   <div class="award ko">APJIS 게재 (SCOPUS) · SIBR 2025 오사카 발표</div><div class="award en">Published in APJIS (SCOPUS) · Presented at SIBR 2025 Osaka</div>
+  </div></article>
+  <article class="card item" id="r-cos"><div class="media contain"><img src="images/cosmetics-figure.png" alt=""></div><div class="body">
+   <div class="top"><span class="kicker">RESEARCH 02</span><span class="year">2022 – 2023</span></div>
+   <h4 class="ko">텍스트 마이닝으로 본 모바일 화장품 앱 소비자 인식</h4><h4 class="en">Customer Perceptions of Mobile Cosmetics Apps</h4>
+   <p class="d ko">화해·글로우픽·뷰티컬리 관련 블로그 글 6,852건에 BERTopic과 동적 토픽모델링을 적용해, 신규 플랫폼 진입 전후의 인식 변화와 앱별 강점을 분석했습니다.</p>
+   <p class="d en">Applied BERTopic and dynamic topic modeling to 6,852 blog posts to trace how perceptions of cosmetics apps shifted around a new platform's entry.</p>
+   <dl class="dm"><dt>DOMAIN</dt><dd class="tags gray"><i>E-commerce</i><i>Consumer Behavior</i></dd><dt>METHOD</dt><dd class="tags"><i>BERTopic</i><i>Dynamic Topic Modeling</i></dd></dl>
+   <div class="award ko">국내 학술대회 발표 · 인터넷전자상거래연구 (KCI) 게재 · 주저자</div><div class="award en">Domestic conference talk · Published in KCI journal · First author</div>
+  </div></article>
+  <article class="card item" id="r-aml" style="grid-template-columns:minmax(0,1fr)"><div class="body">
+   <div class="top"><span class="kicker">RESEARCH 03 · <span class="ko">석사 학위논문</span><span class="en">M.S. THESIS</span></span><span class="year">2026 –</span></div>
+   <h4 class="ko">설명가능한 자금세탁 탐지 프레임워크</h4><h4 class="en">An Explainable Anti-Money-Laundering Framework</h4>
+   <p class="d ko">범죄 기회이론을 거래 단서로 구체화하고, 그래프 신경망으로 탐지 결과와 판단 근거를 함께 제시하는 프레임워크를 연구하고 있습니다.</p>
+   <p class="d en">Developing a framework that turns routine-activity-theory conditions into transaction cues and uses graph neural networks to provide detections with rationales.</p>
+   <dl class="dm"><dt>DOMAIN</dt><dd class="tags gray"><i>AML</i><i>Financial Crime</i></dd><dt>METHOD</dt><dd class="tags"><i>GNN</i><i>Mixture of Experts</i><i>Design Science</i></dd></dl>
+  </div></article>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="sh"><small>06 — SELECTED PROJECTS</small><h2 class="ko">프로젝트</h2><h2 class="en">Selected Projects</h2><p class="ko">현실의 문제에서 출발해 분석을 서비스와 의사결정으로 연결한 작업들입니다.</p><p class="en">Work that starts from real problems and turns analysis into services and decisions.</p></div>
+ <div class="items">
+  <article class="card item" id="p-qa"><div class="media"><img src="images/disclosure-agent.png" alt=""></div><div class="body">
+   <div class="top"><span class="kicker">FINANCE · LLM</span><span class="year">2026.09 – 10 · <span class="ko">3인 팀</span><span class="en">Team of 3</span></span></div>
+   <h4 class="ko">공시 AI Agent 질의응답 서버와 응답 검증</h4><h4 class="en">Korean Disclosure QA Agent &amp; Verification</h4>
+   <p class="d ko">RAG 기반 공시 질의응답 서버를 구축·배포하고, 질문·정답·응답·근거·원문을 한 화면에서 대조하는 검증 페이지를 만들어 팀 공통 검증 도구로 쓰였습니다.</p>
+   <p class="d en">Built and deployed a RAG-based disclosure QA server and a verification page comparing question, answer, response, evidence and source, adopted as the team's shared tool.</p>
+   <dl class="dm"><dt>DOMAIN</dt><dd class="tags gray"><i>Financial Disclosure</i><i>LLM Agent</i></dd><dt>METHOD</dt><dd class="tags"><i>RAG</i><i>LLM Evaluation</i><i>Claude Code</i></dd></dl>
+   <div class="pd"><dl class="ko"><dt>배경</dt><dd>미래에셋 AI 페스티벌 과제. 공시 문서는 길고 형식이 복잡해, AI 답변이 맞는지 원문과 대조하는 데 시간이 많이 듭니다.</dd><dt>방법</dt><dd>공시 문서 기반 RAG 질의응답 서버를 Claude Code로 구축·배포하고, 답변 평가용 데이터셋을 라벨링했습니다. 질문·정답·AI 응답·근거·원문 링크를 한 화면에서 대조하는 HTML 검증 페이지를 만들고, 사실성 → 근거 연결성 → 질문 적절성 순서로 검토하는 흐름을 설계했습니다.</dd><dt>역할</dt><dd>질의응답 서버 구축·배포, 평가 데이터셋 라벨링, 검증 페이지 설계·제작</dd><dt>결과</dt><dd>팀 공통 검증 도구로 쓰였고, 다른 연구원이 이를 참고해 별도 검증 페이지를 만들었습니다.</dd><dt>다음 단계</dt><dd>사람 검수 중심이라 대량 평가에 시간이 걸려, LLM 기반 자동 평가를 결합하는 것이 후속 과제입니다.</dd></dl><dl class="en"><dt>Context</dt><dd>Mirae Asset AI Festival. Disclosures are long and complex, so checking AI answers against the source takes time.</dd><dt>Approach</dt><dd>Built and deployed a RAG QA server over disclosures with Claude Code and labeled an evaluation set. Made an HTML page that lines up question, gold answer, AI response, evidence and source link, with a review flow of factuality → evidence linkage → question fit.</dd><dt>Role</dt><dd>Server build &amp; deployment, evaluation labeling, verification page design</dd><dt>Outcome</dt><dd>Adopted as the team's shared verification tool; another researcher built their own page based on it.</dd><dt>Next</dt><dd>Human review is slow at scale, so combining LLM-based automatic evaluation is the next step.</dd></dl></div>
+   <div class="links"><a href="https://github.com/seunghyeon-lee-0/korean-disclosure-qa-agent">GitHub →</a></div>
+  </div></article>
+  <article class="card item" id="p-twin"><div class="media contain"><img src="images/twincept-hitl.png" alt=""></div><div class="body">
+   <div class="top"><span class="kicker">AX · MANUFACTURING</span><span class="year">2026.03 – 04</span></div>
+   <h4 class="ko">TwinCept · 관리자가 이해하는 공장 AI</h4><h4 class="en">TwinCept · Explainable Factory AI</h4>
+   <p class="d ko">CBM으로 AI 판단을 관리자 언어의 "개념"으로 설명하고, 디지털 트윈·DES·DRL로 여러 대응 시나리오를 비교해 관리자가 직접 판단할 수 있게 했습니다.</p>
+   <p class="d en">Explains AI decisions as manager-level concepts and lets managers compare response scenarios with digital twin, DES and DRL.</p>
+   <dl class="dm"><dt>DOMAIN</dt><dd class="tags gray"><i>Smart Factory</i><i>Decision Support</i></dd><dt>METHOD</dt><dd class="tags"><i>Concept Bottleneck Model</i><i>Digital Twin</i><i>DRL</i></dd></dl>
+   <div class="pd"><dl class="ko"><dt>배경</dt><dd>공장 AI는 판단 근거를 피처 수치로만 보여 줘, 현장 관리자가 결과를 믿고 쓰기 어렵습니다.</dd><dt>방법</dt><dd>CBM(Concept Bottleneck Model)으로 AI 판단을 관리자가 쓰는 개념 단위로 설명하고, 디지털 트윈 위에서 DES·DRL로 여러 대응 시나리오를 만들어 비교합니다. 관리자가 시나리오를 보고 직접 개입하는 Human-in-the-loop 구조입니다.</dd><dt>역할</dt><dd>프로젝트 기획, CBM 개념 설계, DES·DRL 시나리오 엔진 구성, 대시보드 기획</dd><dt>결과</dt><dd>대학원생 아이디어 공모전 최우수상 (한국디지털산업학회)</dd><dt>다음 단계</dt><dd>실제 MES·센서 데이터를 연동해 시뮬레이션을 넘어선 검증과 여러 공장 시나리오로 확장하는 것이 과제입니다.</dd></dl><dl class="en"><dt>Context</dt><dd>Factory AI explains itself with raw feature values, so managers struggle to trust and use it.</dd><dt>Approach</dt><dd>A Concept Bottleneck Model explains decisions in manager-level concepts; a digital twin with DES and DRL generates and compares response scenarios, and managers step in (human-in-the-loop).</dd><dt>Role</dt><dd>Project planning, CBM concept design, DES/DRL scenario engine, dashboard planning</dd><dt>Outcome</dt><dd>Grand Prize, Graduate Idea Competition (Korea Digital Industry Society)</dd><dt>Next</dt><dd>Connect real MES and sensor data and validate beyond simulation and a single factory.</dd></dl></div>
+  </div></article>
+  <article class="card item" id="p-credit"><div class="media contain"><img src="images/thinfiler-graph.png" alt=""></div><div class="body">
+   <div class="top"><span class="kicker">FINANCE</span><span class="year">2025.09 – 12</span></div>
+   <h4 class="ko">씬파일러를 위한 그래프 기반 신용평가</h4><h4 class="en">Graph-Based Credit Scoring for Thin-filers</h4>
+   <p class="d ko">금융 이력이 부족한 고객을 위해 금융·통신 데이터를 결합한 GNN 신용평가 모델을 만들고, 심사자가 해석할 수 있는 피처와 XAI로 판단 근거를 제시했습니다.</p>
+   <p class="d en">Combined financial and telecom data in a GNN credit model for thin-file customers, with reviewer-readable features and XAI explanations.</p>
+   <dl class="dm"><dt>DOMAIN</dt><dd class="tags gray"><i>Credit Risk</i><i>Fintech</i></dd><dt>METHOD</dt><dd class="tags"><i>GNN (GAT)</i><i>XGBoost</i><i>XAI</i><i>WoE/IV</i></dd></dl>
+   <div class="pd"><dl class="ko"><dt>배경</dt><dd>씬파일러는 기존 신용평가에서 불리해, 상환 능력이 있는 잠재 우량 고객을 놓칩니다.</dd><dt>방법</dt><dd>금융 데이터와 통신 이용 패턴 같은 비금융 데이터를 결합해 GNN(GAT) 모델을 만들고 XGBoost·Random Forest와 비교했습니다. 스코어카드 논리를 참고해 심사자가 읽을 수 있는 피처를 설계하고 WoE·IV로 예측력, KS로 변별력을 검증했으며, SMOTE로 클래스 불균형을 다루고 XAI로 판단 근거를 제시했습니다.</dd><dt>역할</dt><dd>프로젝트 기획, 데이터 전처리·피처 엔지니어링 주도, GNN 모델링·평가</dd><dt>결과</dt><dd>D-테스트베드 최우수상 (한국핀테크지원센터)</dd><dt>다음 단계</dt><dd>모델 구조가 복잡해 설명·검증 비용이 커서, 보수적인 금융기관 심사 절차에 맞춘 단계적 도입 방안이 필요합니다.</dd></dl><dl class="en"><dt>Context</dt><dd>Thin-filers are penalized by traditional scoring, so creditworthy customers are missed.</dd><dt>Approach</dt><dd>Combined financial and non-financial (telecom usage) data in a GNN (GAT), compared with XGBoost and Random Forest. Designed reviewer-readable features following scorecard logic, validated with WoE/IV and KS, handled imbalance with SMOTE and explained decisions with XAI.</dd><dt>Role</dt><dd>Planning, led preprocessing &amp; feature engineering, GNN modeling &amp; evaluation</dd><dt>Outcome</dt><dd>Grand Prize, D-Testbed (Korea Fintech Center)</dd><dt>Next</dt><dd>The complex model raises explanation and validation costs, so a staged rollout fitting conservative credit review is needed.</dd></dl></div>
+  </div></article>
+  <article class="card item" id="p-finz"><div class="media"><img src="images/finz-main.png" alt=""></div><div class="body">
+   <div class="top"><span class="kicker">FINANCE · RECSYS</span><span class="year">2025.10 – 11 · <span class="ko">4주</span><span class="en">4 weeks</span></span></div>
+   <h4 class="ko">FINZ · 사회초년생 맞춤 금융상품 추천</h4><h4 class="en">FINZ · Financial Products for Young Professionals</h4>
+   <p class="d ko">카드 거래로 소비 유형을 진단하고 재무 상황·소비 패턴·감정 맥락을 반영해, 금융상품과 추천 이유, 지출 교정 제안을 함께 제시합니다.</p>
+   <p class="d en">Diagnoses spending types from card data and recommends products with reasons and spending-correction tips, reflecting finances, habits and emotional context.</p>
+   <dl class="dm"><dt>DOMAIN</dt><dd class="tags gray"><i>Personal Finance</i><i>Recommendation</i></dd><dt>METHOD</dt><dd class="tags"><i>GPT-4o</i><i>RAG</i><i>KNN</i><i>Streamlit</i></dd></dl>
+   <div class="pd"><dl class="ko"><dt>배경</dt><dd>사회초년생은 소득과 소비 습관이 막 자리 잡는 시기라, 상황을 반영하지 않은 일반적인 상품 추천은 잘 맞지 않습니다.</dd><dt>방법</dt><dd>카드 거래 내역으로 소비 유형을 진단하고, 재무 상황·소비 패턴·감정 맥락(예: 입사 3개월 차, 월급 직후 충동 소비)을 반영해 KNN 기반으로 금융상품을 추천합니다. GPT-4o와 RAG로 추천 이유를 설명하고, 지출 유형별 교정 제안을 구체적인 금액과 함께 보여 주는 Streamlit 서비스로 만들었습니다.</dd><dt>역할</dt><dd>기획·개발, 추천시스템 구축, Streamlit 연동</dd><dt>결과</dt><dd>대학원생 아이디어 공모전 장려상 (한국지식경영학회)</dd><dt>다음 단계</dt><dd>합성 데이터라 실제 금융 데이터의 노이즈를 반영하지 못해, 실데이터 검증과 피드백 수집·대화형 기능·LLM 보안 강화가 과제입니다.</dd></dl><dl class="en"><dt>Context</dt><dd>Young professionals are just forming income and spending habits, so generic product recommendations miss their situation.</dd><dt>Approach</dt><dd>Diagnoses spending types from card transactions and recommends products with KNN, reflecting finances, habits and emotional context (e.g., three months into a job, impulse buys right after payday). GPT-4o with RAG explains each recommendation, and a Streamlit app suggests spending corrections with concrete amounts.</dd><dt>Role</dt><dd>Planning &amp; development, recommender system, Streamlit integration</dd><dt>Outcome</dt><dd>Honorable Mention, Graduate Idea Competition (Korea Knowledge Management Society)</dd><dt>Next</dt><dd>Synthetic data lacks real-world noise; next are real-data validation, feedback collection, conversational features and LLM security.</dd></dl></div>
+  </div></article>
+ </div>
+ <div class="sub3 ko">더 많은 프로젝트</div><div class="sub3 en">MORE PROJECTS</div>
+ <div class="mini">
+  <div class="card" id="p-absa"><div class="m"><img src="images/absa-intern.png" alt=""></div><div class="b"><span class="year">2024.11 – 12 · <span class="ko">인턴</span><span class="en">Internship</span></span><h5 class="ko">네이버 쇼핑 리뷰 ABSA 자동화</h5><h5 class="en">Automated ABSA for Shopping Reviews</h5><p class="ds ko">네이버 쇼핑 리뷰를 수집·전처리하고, LLM 프롬프트로 속성별 감성(ABSA)을 자동 분석해 시각화하는 파이프라인을 만들었습니다.</p><p class="ds en">Built a pipeline that collects shopping reviews and runs LLM-prompted aspect-based sentiment analysis with visualization.</p><div class="tags"><i>LLM</i><i>ABSA</i></div><p class="rl ko">역할: 데이터 수집·전처리, ABSA 프롬프트 설계, 품질 검증</p><p class="rl en">Role: data collection, ABSA prompt design, QA</p></div></div>
+  <div class="card" id="p-beauty"><div class="m"><img src="images/beauty-advisor.png" alt=""></div><div class="b"><span class="year">2024.11 – 12</span><h5 class="ko">Beauty AI Advisor 추천 챗봇</h5><h5 class="en">Beauty AI Advisor Chatbot</h5><p class="ds ko">올리브영 리뷰를 수집·군집화해 고객 정보에 맞는 화장품을 추천하고, RAG·LangChain 챗봇이 추천 근거를 설명합니다.</p><p class="ds en">Clusters Olive Young reviews to recommend cosmetics for each customer, with a RAG/LangChain chatbot explaining why.</p><div class="tags"><i>RAG</i><i>LangChain</i></div><p class="rl ko">역할: 전처리·시각화, 추천 모델, 프롬프트 평가, 발표</p><p class="rl en">Role: preprocessing, recommender, prompt evaluation, presentation</p></div></div>
+  <div class="card" id="p-film"><div class="m"><img src="images/filmrate.png" alt=""></div><div class="b"><span class="year">2024.10 – 11</span><h5 class="ko">FilmRateTrust AI 별점 개선</h5><h5 class="en">FilmRateTrust AI Rating Correction</h5><p class="ds ko">네이버 영화 리뷰를 KoBERT로 감성 분석하고 OpenAI API로 요약한 뒤, 감성과 별점을 가중평균한 보정 별점을 Streamlit으로 배포했습니다.</p><p class="ds en">Ran KoBERT sentiment and OpenAI summaries on movie reviews, then deployed a corrected rating that weights sentiment and stars.</p><div class="tags"><i>KoBERT</i><i>Streamlit</i></div><p class="rl ko">역할: 전처리, KoBERT 모델링, 생성 모델·DB 설계</p><p class="rl en">Role: preprocessing, KoBERT, generative model &amp; DB design</p></div></div>
+  <div class="card" id="p-mpol"><div class="m contain"><img src="images/ekonlpy.png" alt=""></div><div class="b"><span class="year">2024.09 – 10 · <span class="ko">동아리</span><span class="en">Club</span></span><h5 class="ko">텍스트 마이닝 통화정책 분석 (논문 구현)</h5><h5 class="en">Monetary Policy Text Mining (Paper Replication)</h5><p class="ds ko">금통위 회의록·채권 보고서·뉴스를 수집해 n-gram 극성 분석과 나이브 베이즈로 통화정책 방향을 분류한 논문(Lee, 2018)을 구현했습니다.</p><p class="ds en">Replicated Lee (2018): classified monetary-policy stance from BOK minutes, bond reports and news with n-gram polarity and Naive Bayes.</p><div class="tags"><i>eKoNLPy</i><i>Naive Bayes</i></div><p class="rl ko">역할: PM, 데이터 수집·전처리, n-gram·NBC 분석</p><p class="rl en">Role: PM, data collection, n-gram &amp; NBC analysis</p></div></div>
+  <div class="card" id="p-kurly"><div class="m"><img src="images/kurlyview.png" alt=""></div><div class="b"><span class="year">2023.09 – 10</span><h5 class="ko">KurlyView · 리뷰 요약·시각화</h5><h5 class="en">KurlyView · Review Summarization</h5><p class="ds ko">컬리 리뷰를 수집해 BERT 멀티 라벨 분류로 속성별로 정리하고, KoBERT 감정분석으로 제품 간 비교와 속성별 별점을 보여 줍니다.</p><p class="ds en">Organized Kurly reviews by attribute with BERT multi-label classification and compared products with KoBERT sentiment and per-attribute ratings.</p><div class="tags"><i>BERT</i><i>KoBERT</i></div><p class="rl ko">역할: 기획, 데이터 수집·라벨링, 멀티 라벨 분류 · 교내 경진대회 대상</p><p class="rl en">Role: planning, labeling, multi-label classification · 1st Prize</p></div></div>
+  <div class="card" id="p-caption"><div class="m"><img src="images/clearvoice.png" alt=""></div><div class="b"><span class="year">2023.07 – 08</span><h5 class="ko">청각장애 학우를 위한 실시간 자막</h5><h5 class="en">Real-time Captions for Hearing-impaired Students</h5><p class="ds ko">Whisper로 강의실 음성을 실시간 자막으로 바꾸고, OpenAI API로 강의 내용을 요약해 청각장애 학우의 수업 참여를 돕습니다.</p><p class="ds en">Turns classroom speech into live captions with Whisper and summarizes lectures with the OpenAI API for hearing-impaired students.</p><div class="tags"><i>Whisper</i><i>OpenAI API</i></div><p class="rl ko">역할: 기획, 모델 성능 비교, 발표 · 교내 경진대회 대상</p><p class="rl en">Role: planning, model comparison, presentation · 1st Prize</p></div></div>
+  <div class="card" id="p-hike"><div class="m contain"><img src="images/santaja.svg" alt=""></div><div class="b"><span class="year">2022.10 – 11</span><h5 class="ko">공공데이터 AI 등산 플랫폼</h5><h5 class="en">AI Hiking Platform with Public Data</h5><p class="ds ko">공공데이터로 코스 관리·테마 추천·음성 하이킹 메이트를 기획하고, 의사결정나무로 등산 유형을 분류해 핫플레이스를 지도에 시각화했습니다.</p><p class="ds en">Planned course, theme and voice-mate features from public data, classifying hiker types with a decision tree and mapping hot spots.</p><div class="tags"><i>scikit-learn</i><i>folium</i></div><p class="rl ko">역할: 서비스 기획, 시각화 · 교내 경진대회 대상</p><p class="rl en">Role: service planning, visualization · 1st Prize</p><div class="pics sm"><img src="images/hike-team.jpg" alt="AI 등산 플랫폼 팀 회의" loading="lazy"><img src="images/hike-award.jpg" alt="AI 등산 플랫폼 수상" loading="lazy"></div></div></div>
+  <div class="card" id="p-jadam"><div class="m"><img src="images/jadam.png" alt=""></div><div class="b"><span class="year">2022.05 – 06</span><h5 class="ko">자담치킨 브랜드 인식 분석</h5><h5 class="en">Brand Perception Analysis for Jadam Chicken</h5><p class="ds ko">블로그 리뷰와 설문을 토픽모델링·NPS로 분석해 브랜드 인지도와 고객 반응을 진단하고, 시장·자사 분석을 바탕으로 경쟁력 제고 제안서를 작성했습니다.</p><p class="ds en">Analyzed blog reviews and a survey with topic modeling and NPS to gauge brand awareness and response, and wrote a proposal based on market and company analysis.</p><div class="tags"><i>Topic Modeling</i><i>NPS</i><i>Orange</i></div><p class="rl ko">역할: 데이터 수집·전처리, NPS·토픽모델링, 발표 · 기업분석경진대회 장려상</p><p class="rl en">Role: data collection, NPS &amp; topic modeling, presentation · Honorable Mention</p></div></div>
+ </div>
+</section>
+
+<section id="activities">
+ <div class="sh"><small>07 — ACTIVITIES</small><h2 class="ko">경력 · 강의 · 교내외 활동</h2><h2 class="en">Experience, Teaching &amp; Activities</h2></div>
+ <div class="rows">
+  <div class="row"><div class="yr">2025.09 —<br>2026.08</div><div><h4 class="ko">생성형 AI를 활용한 데이터 과학 실무 · 수업조교</h4><h4 class="en">TA, Data Science Practice with Generative AI</h4><p class="ko">재직자 대상 과정에서 Python·시계열 분석·시각화 실습 데이터셋과 강의자료를 구성하고 질의응답을 맡았습니다.</p><p class="en">Built Python, time-series and visualization labs for working professionals and supported Q&amp;A.</p></div><div class="org"><b class="ko">연세대 정보대학원</b><b class="en">Yonsei GSI</b></div></div>
+  <div class="row"><div class="yr">2025.08</div><div><h4 class="ko">실무에 바로 적용하는 ChatGPT 활용법 · 강사</h4><h4 class="en">Instructor, Practical ChatGPT for Work</h4><p class="ko">생산성·실무 응용·데이터 분석 3개 강좌의 커리큘럼과 실습을 기획하고 온라인 강의를 진행했습니다.</p><p class="en">Designed and taught three online courses on productivity, applied use and data analysis.</p></div><div class="org"><b>BK21</b><span class="ko">연세대 정보대학원</span><span class="en">Yonsei GSI</span></div></div>
+  <div class="row"><div class="yr">2024.11 —<br>2024.12</div><div><h4 class="ko">솔루션본부 개발 인턴</h4><h4 class="en">Development Intern, Solutions Division</h4><p class="ko">LLM 기반 리뷰 분석 파이프라인 개발 (데이터 수집·전처리, ABSA 프롬프트 설계, 품질 검증)</p><p class="en">Built an LLM review-analysis pipeline: collection, preprocessing, ABSA prompt design and QA.</p></div><div class="org"><b class="ko">(주)핀인사이트</b><b class="en">FinInsight Inc.</b></div></div>
+  <div class="row"><div class="yr">2024.09 —<br>2024.10</div><div><h4 class="ko">데이터분석·사이언스 소모임 · 공동 설립</h4><h4 class="en">Data Analysis &amp; Science Club · Co-founder</h4><p class="ko">학부연구생 시절 다른 연구실 친구들과 함께 만든 소모임입니다. 텍스트 마이닝 기반 통화정책 분석 논문(Lee, 2018)의 eKoNLPy 방법론을 구현하며, 금통위 회의록·채권 보고서·뉴스를 수집·전처리하고 n-gram 극성 분석과 나이브 베이즈 분류를 맡았습니다.</p><p class="en">Co-founded with fellow lab members as an undergraduate RA. Reproduced a text-mining study of monetary policy (Lee, 2018) with eKoNLPy, collecting and preprocessing BOK minutes, bond reports and news, and running n-gram polarity analysis and Naive Bayes classification.</p><div class="pics"><img src="images/club-visit.jpg" alt="소모임 설립 초기 교수님 방문" loading="lazy"></div></div><div class="org"><b class="ko">가톨릭대학교</b><b class="en">Catholic Univ.</b><a href="#p-mpol" style="font-size:13px;color:var(--accent);font-weight:600;text-decoration:none"><span class="ko">관련 프로젝트 →</span><span class="en">Related project →</span></a></div></div>
+  <div class="row"><div class="yr">2020.02 —<br>2022.01</div><div><h4 class="ko">호주 워킹홀리데이</h4><h4 class="en">Working Holiday in Australia</h4><p class="ko">휴학 기간 동안 호주에서 일하고 생활하며 영어로 소통하고 낯선 환경에 적응하는 경험을 쌓았습니다.</p><p class="en">Lived and worked in Australia during a leave of absence, communicating in English and adapting to a new environment.</p></div><div class="org"><b class="ko">호주</b><b class="en">Australia</b></div></div>
+ </div>
+ <div class="sub3 ko">호주 워킹홀리데이</div><div class="sub3 en">WORKING HOLIDAY · AUSTRALIA</div>
+ <div class="ausg"><div><img src="images/aus-orchard.jpg" alt="호주 워킹홀리데이" loading="lazy"></div><div><img src="images/aus-yarra.jpg" alt="호주 워킹홀리데이" loading="lazy"></div><div><img src="images/aus-docklands.jpg" alt="호주 워킹홀리데이" loading="lazy"></div><div><img src="images/aus-pier.jpg" alt="호주 워킹홀리데이" loading="lazy"></div><div><img src="images/aus-skate.jpg" alt="호주 워킹홀리데이" loading="lazy"></div><div><img src="images/aus-braid.jpg" alt="호주 워킹홀리데이" loading="lazy"></div><div><img src="images/aus-opera.jpg" alt="호주 워킹홀리데이" loading="lazy"></div><div><img src="images/aus-christmas.jpg" alt="호주 워킹홀리데이" loading="lazy"></div><div><img src="images/aus-cafe.jpg" alt="호주 워킹홀리데이" loading="lazy"></div></div>
+ <div class="sub3 ko">교내 활동</div><div class="sub3 en">CAMPUS ACTIVITIES</div>
+ <div class="vol">
+  <div class="photo"><img src="images/orientation-2019.jpg" alt="2019 새내기배움터"></div>
+  <div class="list">
+   <div class="card"><div class="meta">2019</div><h4 class="ko">2019 새내기배움터 준비단</h4><h4 class="en">2019 Freshman Orientation Organizing Team</h4><p class="ko">가톨릭대학교 신입생 오리엔테이션(새내기배움터)을 준비하는 학생 준비단으로 참여해, 행사 기획과 현장 운영을 함께했습니다.</p><p class="en">Joined the student team that planned and ran the university's freshman orientation, from preparation to on-site operations.</p></div>
+   <div class="card"><h4 class="ko">인삼 스마트팜 현장 방문</h4><h4 class="en">Ginseng Smart Farm Site Visit</h4><p class="ko">LED 조명과 환경 제어로 인삼을 재배하는 스마트팜을 방문해, 센서 데이터가 생육 관리와 운영 의사결정에 어떻게 쓰이는지 현장에서 살펴봤습니다.</p><p class="en">Visited a ginseng smart farm that grows plants under LED lighting and climate control, seeing how sensor data feeds cultivation and operating decisions.</p><div class="pics"><img src="images/smartfarm-team.jpg" alt="스마트팜 방문" loading="lazy"><img src="images/smartfarm.jpg" alt="스마트팜 내부" loading="lazy"></div></div>
+  </div>
+ </div>
+ <div class="sub3 ko">봉사활동</div><div class="sub3 en">VOLUNTEERING</div>
+ <div class="vol">
+  <div class="photo"><img src="images/volunteer.jpg" alt="월드비전 청소년 국토대장정 봉사"></div>
+  <div class="list">
+   <div class="card"><div class="meta">2018.07 — 2018.08 · 40h</div><h4 class="ko">국토대장정 지원팀 · 월드비전</h4><h4 class="en">Youth March Support Team · World Vision</h4><p class="ko">초·중학생 참가자 일정 관리, 물품 준비, 현장 지원을 맡았습니다.</p><p class="en">Managed schedules, supplies and on-site support for student participants.</p></div>
+   <div class="card"><div class="meta">2015.03 — 2017.08 · 100h</div><h4 class="ko">청소년 멘토링 · 방화6종합사회복지관</h4><h4 class="en">Youth Mentoring · Banghwa 6 Welfare Center</h4><p class="ko">초등학생 학습·생활지도와 식습관 개선 프로그램을 3년간 도왔고, 봉사 동아리 회장을 맡았습니다.</p><p class="en">Tutored elementary students and supported a healthy-eating program for three years; led the volunteer club.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="awards">
+ <div class="awhead"><div class="sh"><small>08 — AWARDS &amp; HONORS</small><h2 class="ko">수상</h2><h2 class="en">Selected Awards</h2><p class="ko">수상 내역을 누르면 관련 프로젝트로 이동해요.</p><p class="en">Click a related project to jump to it.</p></div><div class="awphoto"><img src="images/presenting.png" alt=""></div></div>
+ <div class="aws">
+  <div class="aw"><div><span class="badge ko">최우수상</span><span class="badge en">Grand Prize</span></div><div><h4 class="ko">대학원생 아이디어 공모전</h4><h4 class="en">Graduate Student Idea Competition</h4><div class="by ko">한국디지털산업학회</div><div class="by en">Korea Digital Industry Society</div><a class="rel" href="#p-twin"><span class="ko">관련 프로젝트 → TwinCept</span><span class="en">Related → TwinCept</span></a></div><div class="dt">2026.04</div></div>
+  <div class="aw"><div><span class="badge ko">최우수상</span><span class="badge en">Grand Prize</span></div><div><h4 class="ko">2025 D-테스트베드</h4><h4 class="en">2025 D-Testbed Program</h4><div class="by ko">한국핀테크지원센터</div><div class="by en">Korea Fintech Center</div><a class="rel" href="#p-credit"><span class="ko">관련 프로젝트 → 씬파일러 신용평가</span><span class="en">Related → Graph-Based Credit Scoring</span></a></div><div class="dt">2025.12</div></div>
+  <div class="aw"><div><span class="badge l ko">장려상</span><span class="badge l en">Honorable Mention</span></div><div><h4 class="ko">대학원생 아이디어 공모전</h4><h4 class="en">Graduate Student Idea Competition</h4><div class="by ko">한국지식경영학회</div><div class="by en">Korea Knowledge Management Society</div><a class="rel" href="#p-finz"><span class="ko">관련 프로젝트 → FINZ</span><span class="en">Related → FINZ</span></a></div><div class="dt">2025.12</div></div>
+  <div class="aw"><div><span class="badge ko">대상</span><span class="badge en">1st Prize</span></div><div><h4 class="ko">교내 데이터분석 경진대회</h4><h4 class="en">University Data Analytics Competition</h4><div class="by ko">가톨릭대학교</div><div class="by en">The Catholic University of Korea</div><a class="rel" href="#p-kurly"><span class="ko">관련 프로젝트 → KurlyView</span><span class="en">Related → KurlyView</span></a><div class="pics"><img src="images/award-kurly.jpg" alt="KurlyView 교내 데이터분석 경진대회 대상" loading="lazy"></div></div><div class="dt">2023.10</div></div>
+  <div class="aw"><div><span class="badge ko">대상</span><span class="badge en">1st Prize</span></div><div><h4 class="ko">교내 데이터분석 경진대회</h4><h4 class="en">University Data Analytics Competition</h4><div class="by ko">가톨릭대학교</div><div class="by en">The Catholic University of Korea</div><a class="rel" href="#p-caption"><span class="ko">관련 프로젝트 → 실시간 자막 서비스</span><span class="en">Related → Real-time Captions</span></a></div><div class="dt">2023.08</div></div>
+  <div class="aw"><div><span class="badge ko">대상</span><span class="badge en">1st Prize</span></div><div><h4 class="ko">교내 데이터분석 경진대회</h4><h4 class="en">University Data Analytics Competition</h4><div class="by ko">가톨릭대학교</div><div class="by en">The Catholic University of Korea</div><a class="rel" href="#p-hike"><span class="ko">관련 프로젝트 → AI 등산 플랫폼</span><span class="en">Related → AI Hiking Platform</span></a></div><div class="dt">2023.02</div></div>
+  <div class="aw"><div><span class="badge l ko">장려상</span><span class="badge l en">Honorable Mention</span></div><div><h4 class="ko">2022 기업분석경진대회 · 자담치킨 브랜드 데이터 분석</h4><h4 class="en">2022 Corporate Analysis Competition · Brand Data Analysis</h4><div class="by ko">가톨릭대학교</div><div class="by en">The Catholic University of Korea</div><a class="rel" href="#p-jadam"><span class="ko">관련 프로젝트 → 자담치킨 브랜드 분석</span><span class="en">Related → Brand Analysis</span></a><div class="pics"><img src="images/award-jadam.jpg" alt="2022 기업분석경진대회 장려상" loading="lazy"></div></div><div class="dt">2022.06</div></div>
+ </div>
+</section>
+
+<section id="conferences">
+ <div class="sh"><small>09 — CONFERENCES &amp; PUBLICATIONS</small><h2 class="ko">학회 발표 · 논문</h2><h2 class="en">Conferences &amp; Publications</h2></div>
+ <div class="items">
+  <div class="card conf"><div><span class="kicker ko">학술지 · 2026.06</span><span class="kicker en">JOURNAL · 2026.06</span><h4>Bridging the AI Gap between Information Systems Research and Industry Practice</h4><p class="ko">Asia Pacific Journal of Information Systems 36(2), pp.201–237</p><p class="en">Asia Pacific Journal of Information Systems 36(2), pp.201–237</p></div>
+   <div class="where"><b>APJIS</b><span>SCOPUS</span><div class="tags"><i class="ko">공동저자 (2/3)</i><i class="en">Co-author (2nd of 3)</i></div></div></div>
+  <div class="card conf"><div><span class="kicker ko">해외 학회 · 2025.07</span><span class="kicker en">INTERNATIONAL CONFERENCE · 2025.07</span><h4>The Generative AI Research-Practice Gap: A Longitudinal Topic Analysis in Information Systems</h4><p class="ko">IS 논문 6,780편과 테크 기사 7,604건(2020~2025)을 연도별 토픽모델링으로 추적해 산업과 학계 사이 5가지 연구–실무 격차를 제시했습니다.</p><p class="en">Tracked 6,780 IS papers and 7,604 tech articles (2020–2025) with yearly topic models and identified five actionable research-practice gaps.</p></div>
+   <div class="where"><b>SIBR 2025</b><span>Osaka, Japan</span><div class="tags"><i class="ko">발표 · 1저자</i><i class="en">Presenter · 1st author</i></div></div></div>
+  <div class="card conf"><div><span class="kicker ko">학술지 · 2023.10</span><span class="kicker en">JOURNAL · 2023.10</span><h4>Understanding Customer Perceptions of Mobile Cosmetics App Using Text Mining</h4><p class="ko">인터넷전자상거래연구 23(5), pp.1–19</p><p class="en">The Journal of Internet Electronic Commerce Research 23(5), pp.1–19</p></div>
+   <div class="where"><b>KCI</b><span class="ko">한국인터넷전자상거래학회</span><span class="en">Korea Internet e-Commerce Assoc.</span><div class="tags"><i class="ko">주저자 (1/2)</i><i class="en">First author (1st of 2)</i></div></div></div>
+  <div class="card conf photo"><div class="cphoto"><img src="images/kr-conf-2023.jpg" alt=""></div><div><span class="kicker ko">국내 학회 · 2023.05</span><span class="kicker en">DOMESTIC CONFERENCE · 2023.05</span><h4 class="ko">텍스트 마이닝 기반의 모바일 화장품 앱 사용자 인식 분석</h4><h4 class="en">Text Mining-Based Analysis of User Perceptions of Mobile Cosmetics Apps</h4><p class="ko">비즈니스 애널리틱스 학술세션에서 학부연구생으로 진행한 연구를 발표했습니다. 이후 인터넷전자상거래연구(KCI)에 게재했습니다.</p><p class="en">Presented my undergraduate research in the Business Analytics session; later published in a KCI journal.</p></div>
+   <div class="where"><b class="ko">국내 학술대회</b><b class="en">Domestic Conference</b><span class="ko">연세대학교 경영대학</span><span class="en">Yonsei School of Business</span><div class="tags"><i class="ko">발표 · 1저자</i><i class="en">Presenter · 1st author</i></div></div></div>
+ </div>
+</section>
+
+<section id="certs">
+ <div class="sh"><small>10 — CERTIFICATIONS</small><h2 class="ko">자격증</h2><h2 class="en">Credentials</h2></div>
+ <div class="certs">
+  <div class="card"><div><b>SQLD · <span class="ko">SQL 개발자</span><span class="en">SQL Developer</span></b><span class="ko">한국데이터산업진흥원</span><span class="en">Korea Data Agency (K-DATA)</span></div><span>2026.11</span></div>
+  <div class="card"><div><b>ADsP · <span class="ko">데이터분석 준전문가</span><span class="en">Data Analytics Semi-Professional</span></b><span class="ko">한국데이터산업진흥원</span><span class="en">Korea Data Agency (K-DATA)</span></div><span>2025.03</span></div>
+ </div>
+ <div class="contact"><div><h2 class="ko">함께 데이터로<br>더 나은 결정을 만들고 싶습니다.</h2><h2 class="en">Let's build better<br>decisions with data.</h2><p class="ko">금융 · 컨설팅 AX, 데이터 사이언티스트 포지션에 관심이 있습니다.</p><p class="en">Open to data scientist and AX roles in finance and consulting.</p></div>
+  <div class="cl"><a href="mailto:hyunjung083l@naver.com">hyunjung083l@naver.com</a><a href="https://github.com/choi-ce3l">github.com/choi-ce3l</a></div></div>
+ <footer>© 2026 HyunJung Choi</footer>
+</section>
+</main></div>
+<script>
+const root=document.documentElement;const saved=localStorage.getItem('lang');if(saved){root.dataset.lang=saved;root.lang=saved}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{root.dataset.lang=b.dataset.l;root.lang=b.dataset.l;localStorage.setItem('lang',b.dataset.l)});
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+</script>
+<script>
+(function(){
+const C={edu:'#7FA8E0',grad:'#6C7FE0',hol:'#E0A07F',res:'#9B7FD0',work:'#5FA883',aw:'#D9A13B',pub:'#8E6CC4',talk:'#3B8FB6',proj:'#3B6FB6'};
+const START=2018,END=2027.3;
+const ym=s=>{const [y,m]=s.split('.').map(Number);return y+(m-1)/12};
+const bars=[
+ {lane:0,f:'2018.03',t:'2020.02',c:'edu',ko:'가톨릭대학교',en:'Catholic Univ.'},
+ {lane:0,f:'2020.02',t:'2022.01',c:'hol',ko:'호주 워킹홀리데이',en:'Working holiday · Australia'},
+ {lane:0,f:'2022.01',t:'2025.02',c:'edu',ko:'가톨릭대학교 경영 · 미디어기술콘텐츠',en:'Catholic Univ. · Business & Media Tech'},
+ {lane:0,f:'2025.03',t:'2027.02',c:'grad',ko:'연세대 정보대학원 석사',en:'Yonsei GSI · M.S.'},
+ {lane:1,f:'2022.08',t:'2023.10',c:'res',ko:'학부연구생',en:'Undergrad RA'},
+ {lane:1,f:'2022.09',t:'2022.12',c:'work',ko:'',en:'',hide:1},
+ {lane:1,f:'2024.11',t:'2025.01',c:'work',ko:'인턴',en:'Intern'},
+ {lane:1,f:'2025.09',t:'2026.08',c:'work',ko:'수업조교',en:'TA'},
+];
+const flags=[
+ {d:'2022.06',c:'aw',i:['수','A'],ko:'장려상',en:'Honorable Mention',sk:'기업분석경진대회',se:'Corporate analysis comp.'},
+ {d:'2022.09',c:'work',i:['조','TA'],ko:'DB 수업 조교',en:'Database TA',sk:'',se:''},
+ {d:'2023.02',c:'aw',i:['수','A'],ko:'대상',en:'1st Prize',sk:'AI 등산 플랫폼',se:'Hiking platform'},
+ {d:'2023.05',c:'talk',i:['발','T'],ko:'국내 학회 발표',en:'Domestic conf. talk',sk:'',se:''},
+ {d:'2023.08',c:'aw',i:['수','A'],ko:'대상',en:'1st Prize',sk:'실시간 자막',se:'Live captions'},
+ {d:'2023.10',c:'pub',i:['논','P'],ko:'KCI 논문 게재',en:'KCI paper',sk:'1저자',se:'1st author'},
+ {d:'2023.10',c:'aw',i:['수','A'],ko:'대상',en:'1st Prize',sk:'KurlyView',se:'KurlyView'},
+ {d:'2024.11',c:'work',i:['인','W'],ko:'핀인사이트',en:'FinInsight',sk:'개발 인턴',se:'Dev intern'},
+ {d:'2025.07',c:'talk',i:['발','T'],ko:'SIBR 2025',en:'SIBR 2025',sk:'오사카',se:'Osaka'},
+ {d:'2025.12',c:'aw',i:['수','A'],ko:'최우수상',en:'Grand Prize',sk:'D-테스트베드',se:'D-Testbed'},
+ {d:'2025.12',c:'aw',i:['수','A'],ko:'장려상',en:'Honorable Mention',sk:'FINZ',se:'FINZ'},
+ {d:'2026.04',c:'aw',i:['수','A'],ko:'최우수상',en:'Grand Prize',sk:'TwinCept',se:'TwinCept'},
+ {d:'2026.06',c:'pub',i:['논','P'],ko:'APJIS 게재',en:'APJIS paper',sk:'SCOPUS',se:'SCOPUS'},
+];
+const g=document.getElementById('gantt'),lg=document.getElementById('glegend');
+function render(){
+ const L=document.documentElement.dataset.lang==='en'?1:0;
+ g.innerHTML='';const W=g.clientWidth,H=g.clientHeight,X=v=>(v-START)/(END-START)*(W-150)+4;
+ const base=H-22;
+ g.insertAdjacentHTML('beforeend','<div class="g-axis"></div>');
+ for(let y=START;y<=2027;y++){g.insertAdjacentHTML('beforeend',`<div class="g-tick" style="left:${X(y)}px"></div><div class="g-yr" style="left:${X(y+.5)}px">${String(y).slice(2)}</div>`)}
+ bars.filter(b=>!b.hide).forEach(b=>{const x1=X(ym(b.f)),x2=X(ym(b.t)),top=base-8-22-(b.lane*28);
+  g.insertAdjacentHTML('beforeend',`<div class="g-bar" style="left:${x1}px;width:${Math.max(x2-x1,6)}px;top:${top}px;background:${C[b.c]}" title="${b.f} – ${b.t}">${(x2-x1)>40?(L?b.en:b.ko):''}</div>`)});
+ // group awards by year -> "수상 N건"
+ const byY={};flags.filter(f=>f.c==='aw').forEach(f=>{const y=f.d.slice(0,4);(byY[y]=byY[y]||[]).push(f)});
+ const shown=flags.filter(f=>f.c!=='aw').concat(Object.entries(byY).map(([y,a])=>({d:a[a.length-1].d,c:'aw',i:['수','A'],ko:`수상 ${a.length}건`,en:`${a.length} award${a.length>1?'s':''}`,sk:'',se:'',tip:a.map(f=>`${f.d} ${f.ko} · ${f.sk}`).join('\n')})))
+  .sort((p,q)=>ym(p.d)-ym(q.d));
+ // staircase stacking: a flag's line must not cross any lower label
+ const ends=[];const gap=25,first=base-8-22-28-26;
+ shown.forEach(f=>{const x=X(ym(f.d));
+  const el=document.createElement('div');el.className='g-flag';if(f.tip)el.title=f.tip;el.innerHTML=`<i style="background:${C[f.c]}">${f.i[L]}</i>${L?f.en:f.ko}${(L?f.se:f.sk)?` <small>${L?f.se:f.sk}</small>`:''}`;
+  g.appendChild(el);const w=el.offsetWidth;
+  let lv=0;for(let k=ends.length-1;k>=0;k--){if(ends[k]>x-6){lv=k+1;break}}
+  ends[lv]=x+w+8;
+  let left=x;
+  const y=first-lv*gap;el.style.left=left+'px';el.style.top=y+'px';
+  g.insertAdjacentHTML('beforeend',`<div class="g-line" style="left:${x}px;top:${y}px;height:${base-y}px;background:${C[f.c]}"></div>`)});
+ const items=L?[['edu','Undergrad'],['grad','Graduate'],['hol','Working holiday'],['res','Research'],['work','Work · Teaching'],['aw','Award'],['pub','Publication'],['talk','Conference']]:[['edu','학사'],['grad','석사'],['hol','워킹홀리데이'],['res','연구'],['work','경력 · 강의'],['aw','수상'],['pub','논문'],['talk','학회 발표']];
+ lg.innerHTML=items.map(([k,t])=>`<span><b style="background:${C[k]}"></b>${t}</span>`).join('');
+}
+render();addEventListener('resize',render);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(render,0)));
+})();
+</script>
+</body></html>
